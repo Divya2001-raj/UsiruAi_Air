@@ -1,0 +1,385 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   USIRU AI — 5-THEME LIGHT / DARK DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Semantic traffic-light colors */
+  --tl-safe: #10B981;
+  --tl-safe-soft: rgba(16, 185, 129, 0.14);
+  --tl-safe-border: rgba(16, 185, 129, 0.45);
+  --tl-caution: #F59E0B;
+  --tl-caution-soft: rgba(245, 158, 11, 0.15);
+  --tl-caution-border: rgba(245, 158, 11, 0.48);
+  --tl-severe: #EF4444;
+  --tl-severe-soft: rgba(239, 68, 68, 0.16);
+  --tl-severe-border: rgba(239, 68, 68, 0.55);
+}
+
+/* 1. Obsidian Monochrome (Default) */
+html[data-theme="obsidian"] {
+  --bg-outer: #EBEBEF;
+  --bg-shell: #FAFAFA;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #F3F4F6;
+  --bg-header: rgba(250, 250, 250, 0.88);
+  --bg-input: #F4F4F5;
+  --text-primary: #09090B;
+  --text-secondary: #3F3F46;
+  --text-muted: #71717A;
+  --border-subtle: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.18);
+  --accent: #18181B;
+  --accent-fg: #FAFAFA;
+  --accent-soft: rgba(24, 24, 27, 0.09);
+  --receipt-bg: #FCFBF8;
+  --receipt-ink: #18181B;
+}
+html.dark[data-theme="obsidian"] {
+  --bg-outer: #030304;
+  --bg-shell: #09090B;
+  --bg-card: #141417;
+  --bg-card-subtle: #1C1C21;
+  --bg-header: rgba(9, 9, 11, 0.88);
+  --bg-input: #18181C;
+  --text-primary: #FAFAFA;
+  --text-secondary: #D4D4D8;
+  --text-muted: #9494A3;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --accent: #F4F4F5;
+  --accent-fg: #09090B;
+  --accent-soft: rgba(244, 244, 245, 0.12);
+  --receipt-bg: #161619;
+  --receipt-ink: #F4F4F5;
+}
+
+/* 2. Usiru Forest */
+html[data-theme="forest"] {
+  --bg-outer: #E2ECE7;
+  --bg-shell: #F3F7F5;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #E8F1EC;
+  --bg-header: rgba(243, 247, 245, 0.9);
+  --bg-input: #EAF2EE;
+  --text-primary: #072219;
+  --text-secondary: #224739;
+  --text-muted: #4D7364;
+  --border-subtle: rgba(7, 34, 25, 0.1);
+  --border-strong: rgba(16, 185, 129, 0.35);
+  --accent: #059669;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(5, 150, 105, 0.13);
+  --receipt-bg: #F9FCFA;
+  --receipt-ink: #072219;
+}
+html.dark[data-theme="forest"] {
+  --bg-outer: #030907;
+  --bg-shell: #07120E;
+  --bg-card: #0E1F18;
+  --bg-card-subtle: #142B22;
+  --bg-header: rgba(7, 18, 14, 0.88);
+  --bg-input: #12261E;
+  --text-primary: #ECFDF5;
+  --text-secondary: #B7E4D0;
+  --text-muted: #78AD97;
+  --border-subtle: rgba(167, 243, 208, 0.11);
+  --border-strong: rgba(16, 185, 129, 0.32);
+  --accent: #10B981;
+  --accent-fg: #03150E;
+  --accent-soft: rgba(16, 185, 129, 0.16);
+  --receipt-bg: #0D1D17;
+  --receipt-ink: #ECFDF5;
+}
+
+/* 3. Autumn Wind (Inspired by Swirling Leaves & Acorns Logo) */
+html[data-theme="autumn"] {
+  --bg-outer: #EFE7DF;
+  --bg-shell: #FAF6F2;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #F4ECE4;
+  --bg-header: rgba(250, 246, 242, 0.9);
+  --bg-input: #F3EBE2;
+  --text-primary: #27130C;
+  --text-secondary: #5B3526;
+  --text-muted: #845D4D;
+  --border-subtle: rgba(59, 21, 14, 0.1);
+  --border-strong: rgba(211, 56, 12, 0.35);
+  --accent: #D3380C;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(211, 56, 12, 0.12);
+  --receipt-bg: #FFFBF7;
+  --receipt-ink: #2B150D;
+}
+html.dark[data-theme="autumn"] {
+  --bg-outer: #090604;
+  --bg-shell: #120D0A;
+  --bg-card: #1D1510;
+  --bg-card-subtle: #281D16;
+  --bg-header: rgba(18, 13, 10, 0.9);
+  --bg-input: #231913;
+  --text-primary: #FDF4EE;
+  --text-secondary: #E6C9B8;
+  --text-muted: #AC8B78;
+  --border-subtle: rgba(253, 224, 200, 0.11);
+  --border-strong: rgba(234, 88, 12, 0.36);
+  --accent: #EA580C;
+  --accent-fg: #FFFBF7;
+  --accent-soft: rgba(234, 88, 12, 0.18);
+  --receipt-bg: #1B130E;
+  --receipt-ink: #FDEFE6;
+}
+
+/* 4. Nordic Ozone */
+html[data-theme="nordic"] {
+  --bg-outer: #E1ECF4;
+  --bg-shell: #F4F8FB;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #E9F2F8;
+  --bg-header: rgba(244, 248, 251, 0.9);
+  --bg-input: #EAF2F8;
+  --text-primary: #0A1B2E;
+  --text-secondary: #2B4B6B;
+  --text-muted: #587898;
+  --border-subtle: rgba(10, 27, 46, 0.09);
+  --border-strong: rgba(2, 132, 199, 0.34);
+  --accent: #0284C7;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --receipt-bg: #FAFDFF;
+  --receipt-ink: #0A1B2E;
+}
+html.dark[data-theme="nordic"] {
+  --bg-outer: #04070E;
+  --bg-shell: #080E1A;
+  --bg-card: #101A2D;
+  --bg-card-subtle: #16243D;
+  --bg-header: rgba(8, 14, 26, 0.9);
+  --bg-input: #142138;
+  --text-primary: #F0F9FF;
+  --text-secondary: #B9DCF4;
+  --text-muted: #7DA2C2;
+  --border-subtle: rgba(186, 230, 253, 0.11);
+  --border-strong: rgba(56, 189, 248, 0.34);
+  --accent: #38BDF8;
+  --accent-fg: #041322;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --receipt-bg: #0E1728;
+  --receipt-ink: #F0F9FF;
+}
+
+/* 5. Solar Amber */
+html[data-theme="solar"] {
+  --bg-outer: #EFEBE0;
+  --bg-shell: #FDFBF7;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #F5F0E3;
+  --bg-header: rgba(253, 251, 247, 0.9);
+  --bg-input: #F4EFE2;
+  --text-primary: #1F1A10;
+  --text-secondary: #53462C;
+  --text-muted: #827252;
+  --border-subtle: rgba(31, 26, 16, 0.09);
+  --border-strong: rgba(217, 119, 6, 0.35);
+  --accent: #D97706;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(217, 119, 6, 0.13);
+  --receipt-bg: #FFFDF8;
+  --receipt-ink: #1F1A10;
+}
+html.dark[data-theme="solar"] {
+  --bg-outer: #080705;
+  --bg-shell: #11100D;
+  --bg-card: #1C1A14;
+  --bg-card-subtle: #26231B;
+  --bg-header: rgba(17, 16, 13, 0.9);
+  --bg-input: #221F18;
+  --text-primary: #FFFBEB;
+  --text-secondary: #E7D9B9;
+  --text-muted: #A99B7B;
+  --border-subtle: rgba(254, 243, 199, 0.11);
+  --border-strong: rgba(245, 158, 11, 0.36);
+  --accent: #F59E0B;
+  --accent-fg: #141007;
+  --accent-soft: rgba(245, 158, 11, 0.17);
+  --receipt-bg: #1A1812;
+  --receipt-ink: #FFFBEB;
+}
+
+/* Base rules */
+html,
+body {
+  background-color: var(--bg-outer);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars on horizontal role chip rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   ANIMATED EMOJI KEYFRAMES (Weather & Smog Gear Advisor)
+   ========================================================================== */
+
+@keyframes umbrellaSway {
+  0%, 100% {
+    transform: rotate(-8deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(9deg) translateY(-3px);
+  }
+}
+
+@keyframes capBounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  45% {
+    transform: translateY(-5px) scale(1.05);
+  }
+  70% {
+    transform: translateY(-1px) scale(0.98);
+  }
+}
+
+@keyframes veilWave {
+  0%, 100% {
+    transform: translateX(0px) skewX(0deg) rotate(0deg);
+  }
+  30% {
+    transform: translateX(3px) skewX(-5deg) rotate(3deg);
+  }
+  70% {
+    transform: translateX(-2px) skewX(4deg) rotate(-3deg);
+  }
+}
+
+@keyframes maskPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0px rgba(239, 68, 68, 0));
+  }
+  50% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.45));
+  }
+}
+
+@keyframes dotPulseSafe {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    opacity: 1;
+  }
+  65% {
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+    opacity: 0.85;
+  }
+}
+
+@keyframes dotPulseSevere {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    transform: scale(1.15);
+  }
+}
+
+.animate-umbrella-sway {
+  display: inline-block;
+  transform-origin: 50% 85%;
+  animation: umbrellaSway 2.4s ease-in-out infinite;
+}
+
+.animate-cap-bounce {
+  display: inline-block;
+  animation: capBounce 2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.animate-veil-wave {
+  display: inline-block;
+  animation: veilWave 2.8s ease-in-out infinite;
+}
+
+.animate-mask-pulse {
+  display: inline-block;
+  animation: maskPulse 1.6s ease-in-out infinite;
+}
+
+.tl-dot-safe {
+  background-color: var(--tl-safe);
+  animation: dotPulseSafe 2.1s ease-out infinite;
+}
+
+.tl-dot-caution {
+  background-color: var(--tl-caution);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.55);
+}
+
+.tl-dot-severe {
+  background-color: var(--tl-severe);
+  animation: dotPulseSevere 0.95s ease-out infinite;
+}
+
+/* Thermal receipt jagged paper edge */
+.receipt-zigzag-top {
+  background: linear-gradient(-45deg, var(--receipt-bg) 8px, transparent 0),
+    linear-gradient(45deg, var(--receipt-bg) 8px, transparent 0);
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+  height: 10px;
+}
+
+.receipt-zigzag-bottom {
+  background: linear-gradient(135deg, var(--receipt-bg) 8px, transparent 0),
+    linear-gradient(-135deg, var(--receipt-bg) 8px, transparent 0);
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+  height: 10px;
+}
+
+/* Safe bottom spacing for fixed tab bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-umbrella-sway,
+  .animate-cap-bounce,
+  .animate-veil-wave,
+  .animate-mask-pulse,
+  .tl-dot-safe,
+  .tl-dot-severe {
+    animation: none !important;
+  }
+}

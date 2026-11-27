@@ -1,0 +1,12 @@
+{
+  "name": "Usiru AI",
+  "description": "Mobile-first Urban Air Quality, Weather Gear & Smog-Smart Day Planner Progressive Web App",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
